@@ -1,10 +1,28 @@
+.entry {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-2) var(--space-7);
+  padding: var(--space-5) 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--border);
+}
+
+.period {
+  color: var(--text-muted);
+}
+
 .body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   margin: 0;
   font-size: var(--fs-h3);
   font-weight: 400;
@@ -18,7 +36,7 @@
 .highlights {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
   max-width: var(--measure-narrow);
   margin: 0;
   padding: 0;
@@ -27,10 +45,16 @@
 
 .highlight {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .lead {
   font-weight: 500;
   color: var(--text-strong);
+}
+
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

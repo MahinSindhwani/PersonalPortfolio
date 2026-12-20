@@ -1,15 +1,14 @@
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) min(var(--preview-width), 55%);
   align-items: start;
-  gap: 40px;
+  gap: var(--space-7);
 }
 
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--border);
 }
 
 .aside {

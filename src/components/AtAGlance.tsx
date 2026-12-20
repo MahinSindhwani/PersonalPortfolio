@@ -3,17 +3,21 @@ import styles from './AtAGlance.module.css';
 
 export default function AtAGlance() {
   return (
-    <section className={styles.panel} aria-label="At a glance">
-      <div className={styles.groups}>
-        {AT_A_GLANCE.map((group) => (
-          <dl key={group.title} className={styles.group}>
-            <dt className={styles.title}>{group.title}</dt>
-            {group.items.map((item) => (
-              <dd key={item}>{item}</dd>
-            ))}
-          </dl>
-        ))}
-      </div>
-    </section>
+    <dl className={styles.list} aria-label="At a glance">
+      {AT_A_GLANCE.map((group) => (
+        <div key={group.title} className={styles.row}>
+          <dt className={styles.label}>{group.title}</dt>
+          <dd className={styles.value}>
+            <ul className={styles.items}>
+              {group.items.map((item) => (
+                <li key={item} className={styles.item}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
