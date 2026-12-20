@@ -1,6 +1,9 @@
 .item {
   position: relative;
-  border-bottom: 1px solid var(--border);
+}
+
+.item + .item {
+  border-top: 1px solid var(--border);
 }
 
 .item::before {

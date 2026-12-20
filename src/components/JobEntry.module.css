@@ -1,3 +1,18 @@
+.entry {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 48px;
+  padding: 20px 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--border);
+}
+
+.period {
+  color: var(--text-muted);
+}
+
 .body {
   display: flex;
   flex-direction: column;
@@ -36,4 +51,10 @@
 .lead {
   font-weight: 500;
   color: var(--text-strong);
+}
+
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

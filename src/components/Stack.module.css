@@ -1,3 +1,15 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
 .items {
   display: flex;
   flex-wrap: wrap;
@@ -9,4 +21,10 @@
 
 .primary {
   color: var(--text-strong);
+}
+
+@media (max-width: 720px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

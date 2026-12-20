@@ -31,7 +31,6 @@
   --motion-slow: 320ms;
   --terminal-height: 300px;
   --preview-width: 640px;
-  --label-width: 180px;
 }
 
 @media (max-width: 720px) {

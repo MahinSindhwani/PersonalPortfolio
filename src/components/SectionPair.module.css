@@ -8,8 +8,4 @@
   .pair > section {
     border-bottom: 0;
   }
-
-  .pair > section + section {
-    border-left: 1px solid var(--border);
-  }
 }

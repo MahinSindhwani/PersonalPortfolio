@@ -1,6 +1,5 @@
 import type { Job } from '../data/experience';
 import bullets from '../styles/bullets.module.css';
-import rows from '../styles/rows.module.css';
 import text from '../styles/text.module.css';
 import styles from './JobEntry.module.css';
 
@@ -8,8 +7,8 @@ const HIGHLIGHT_MARKER = '-';
 
 export default function JobEntry({ job }: { job: Job }) {
   return (
-    <article className={`${rows.row} ${rows.columns}`}>
-      <span className={rows.label}>{job.period}</span>
+    <article className={styles.entry}>
+      <span className={styles.period}>{job.period}</span>
       <h3 className={styles.heading}>
         <span className={text.strong}>{job.role}</span>
         <span>{job.organisation}</span>
