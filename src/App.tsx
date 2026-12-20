@@ -17,7 +17,7 @@ export default function App() {
   useInPageLinks();
 
   return (
-    <div className="frame">
+    <>
       <Nav />
       <main>
         <Hero />
@@ -29,6 +29,6 @@ export default function App() {
         <Faq />
       </main>
       <Footer showShortcuts={hasKeyboard} />
-    </div>
+    </>
   );
 }

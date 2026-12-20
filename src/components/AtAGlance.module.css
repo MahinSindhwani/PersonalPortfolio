@@ -1,5 +1,5 @@
 .panel {
-  padding: 28px var(--gutter);
+  padding: 28px var(--page-inline);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-page);
@@ -30,7 +30,7 @@
 
 @media (max-width: 720px) {
   .panel {
-    padding: 24px var(--gutter);
+    padding: 24px var(--page-inline);
   }
 
   .groups {

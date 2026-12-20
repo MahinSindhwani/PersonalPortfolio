@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: end;
   gap: 40px;
-  padding: 72px var(--gutter) 56px;
+  padding: 72px var(--page-inline) 56px;
 }
 
 .text {
