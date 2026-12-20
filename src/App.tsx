@@ -1,5 +1,4 @@
 import AtAGlance from './components/AtAGlance';
-import Faq from './components/Faq';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Nav from './components/Nav';
@@ -25,10 +24,9 @@ export default function App() {
         <AtAGlance />
         <Work />
         <Projects />
-        <Stack />
         <SectionPair>
+          <Stack />
           <Recognition />
-          <Faq />
         </SectionPair>
       </main>
       <Footer showShortcuts={hasKeyboard} />

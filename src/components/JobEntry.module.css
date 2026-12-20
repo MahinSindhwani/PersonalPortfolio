@@ -5,6 +5,9 @@
 }
 
 .heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
   font-size: var(--fs-h3);
   font-weight: 400;
