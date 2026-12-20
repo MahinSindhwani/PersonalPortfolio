@@ -1,8 +1,8 @@
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) min(var(--preview-width), 55%);
   align-items: start;
-  gap: 40px;
+  gap: 64px;
 }
 
 .list {

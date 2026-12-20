@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Nav from './components/Nav';
 import Projects from './components/Projects';
 import Recognition from './components/Recognition';
+import SectionPair from './components/SectionPair';
 import Stack from './components/Stack';
 import Work from './components/Work';
 import { useHasKeyboard } from './hooks/useHasKeyboard';
@@ -25,8 +26,10 @@ export default function App() {
         <Work />
         <Projects />
         <Stack />
-        <Recognition />
-        <Faq />
+        <SectionPair>
+          <Recognition />
+          <Faq />
+        </SectionPair>
       </main>
       <Footer showShortcuts={hasKeyboard} />
     </>
