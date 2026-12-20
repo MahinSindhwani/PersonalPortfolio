@@ -1,4 +1,3 @@
-import AtAGlance from './components/AtAGlance';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Nav from './components/Nav';
@@ -21,7 +20,6 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <AtAGlance />
         <Work />
         <Projects />
         <SectionPair>

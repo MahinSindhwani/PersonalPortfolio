@@ -1,38 +1,47 @@
-.panel {
-  padding: var(--space-6) var(--gutter);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-page);
+.list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  max-width: var(--measure);
+  margin: 0;
   font-size: var(--fs-sm);
 }
 
-.groups {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-7);
+.row {
+  display: contents;
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
+.label {
+  color: var(--text-muted);
+}
+
+.value {
   margin: 0;
 }
 
-.title {
-  color: var(--text-strong);
-  font-weight: 700;
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.group dd {
-  margin: 0;
+.item {
+  display: inline;
+}
+
+/* The no-break space keeps each dot on the line it follows. */
+.item + .item::before {
+  content: '\00a0· ';
+  color: var(--text-muted);
 }
 
 @media (max-width: 720px) {
-  .panel {
-    padding: var(--space-5) var(--gutter);
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .groups {
-    grid-template-columns: 1fr;
+  .row + .row .label {
+    margin-top: var(--space-3);
   }
 }

@@ -4,6 +4,7 @@
   align-items: end;
   gap: var(--space-7);
   padding: var(--section-y) var(--gutter);
+  border-bottom: 1px solid var(--border);
 }
 
 .text {
