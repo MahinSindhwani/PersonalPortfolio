@@ -1,5 +1,5 @@
 .section {
-  padding: var(--section-y) var(--page-inline);
+  padding: var(--section-y) var(--gutter);
   border-bottom: 1px solid var(--border);
 }
 

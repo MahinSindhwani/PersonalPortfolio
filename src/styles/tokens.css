@@ -19,11 +19,9 @@
   --fs-h2: 20px;
   --fs-display: clamp(36px, 6vw, 48px);
 
-  --content-width: 1120px;
   --measure: 720px;
   --measure-narrow: 680px;
-  --gutter: 64px;
-  --page-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2 + var(--gutter)));
+  --gutter: clamp(40px, 5vw, 120px);
   --section-y: 56px;
   --radius: 6px;
   --tap-target: 44px;
