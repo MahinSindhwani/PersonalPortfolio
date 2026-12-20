@@ -1,7 +1,6 @@
 .window {
   display: flex;
   flex-direction: column;
-  height: var(--terminal-height);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-page);
