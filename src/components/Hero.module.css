@@ -12,15 +12,6 @@
   gap: var(--space-5);
 }
 
-.prompt {
-  margin: 0 0 calc(-1 * var(--space-2));
-  color: var(--text-strong);
-}
-
-.dollar {
-  color: var(--text-muted);
-}
-
 .title {
   margin: 0;
   font-size: var(--fs-display);

@@ -15,9 +15,6 @@ export default function Hero() {
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.text}>
-        <p className={styles.prompt} aria-hidden="true">
-          <span className={styles.dollar}>$</span> whoami
-        </p>
         <h1 id="hero-title" className={styles.title}>
           {PROFILE.name}
         </h1>
