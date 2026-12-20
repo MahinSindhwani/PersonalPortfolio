@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { STACK } from '../data/stack';
 import Section from './Section';
 import styles from './Stack.module.css';
@@ -5,9 +6,9 @@ import styles from './Stack.module.css';
 export default function Stack() {
   return (
     <Section id="stack" title="Stack">
-      <div className={styles.groups}>
+      <div className={styles.list}>
         {STACK.map((group) => (
-          <div key={group.label}>
+          <Fragment key={group.label}>
             <span className={styles.label}>{group.label}</span>
             <ul className={styles.items}>
               {group.items.map((item) => (
@@ -16,7 +17,7 @@ export default function Stack() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Fragment>
         ))}
       </div>
     </Section>

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) min(var(--preview-width), 55%);
   align-items: start;
-  gap: 64px;
+  gap: var(--space-7);
 }
 
 .list {

@@ -1,16 +1,15 @@
 .panel {
-  padding: 28px var(--gutter);
+  padding: var(--space-6) var(--gutter);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-page);
   font-size: var(--fs-sm);
-  line-height: 1.75;
 }
 
 .groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px 32px;
+  gap: var(--space-5) var(--space-7);
 }
 
 .group {
@@ -30,7 +29,7 @@
 
 @media (max-width: 720px) {
   .panel {
-    padding: 24px var(--gutter);
+    padding: var(--space-5) var(--gutter);
   }
 
   .groups {

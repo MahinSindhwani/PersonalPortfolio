@@ -1,19 +1,17 @@
-.groups {
+.list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 48px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
 }
 
 .label {
-  display: block;
-  margin-bottom: 6px;
   color: var(--text-muted);
 }
 
 .items {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 0 var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -24,7 +22,12 @@
 }
 
 @media (max-width: 720px) {
-  .groups {
+  .list {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .items + .label {
+    margin-top: var(--space-4);
   }
 }

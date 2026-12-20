@@ -1,8 +1,8 @@
 .footer {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 64px var(--gutter) 0;
+  gap: var(--space-6);
+  padding: var(--section-y) var(--gutter) 0;
   overflow: hidden;
 }
 
@@ -11,7 +11,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   font-size: var(--fs-sm);
 }
 
