@@ -30,12 +30,6 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/MahinSindhwani/Marketplace-Negotiator-for-students',
   },
   {
-    name: 'Game of Four',
-    description: 'Grid strategy game where players place and rotate pieces under rule constraints. Team OOP project.',
-    stack: ['java'],
-    githubUrl: 'https://github.com/MahinSindhwani/Game-of-Four',
-  },
-  {
     name: 'This website',
     description: 'Rebuilt from vanilla JS into React and TypeScript. No video backgrounds were harmed.',
     stack: ['react', 'typescript', 'vite'],
