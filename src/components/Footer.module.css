@@ -4,6 +4,7 @@
   gap: var(--space-6);
   padding: var(--section-y) var(--gutter) 0;
   overflow: hidden;
+  background: var(--field-veil);
 }
 
 .row {

@@ -8,6 +8,7 @@
   --text-ghost: #231e1e;
   --border: #3d3838;
   --underline: #5a5454;
+  --field-veil: color-mix(in srgb, var(--bg) 80%, transparent);
 
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 
