@@ -1,40 +1,65 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { PROFILE } from '../data/profile';
 import { splitName } from '../lib/name';
-import { runCommand, TERMINAL_GREETING, type TerminalEntry } from '../lib/terminal';
+import { completeCommand, runCommand, STARTUP_ENTRIES, type TerminalEntry, type TerminalOutput } from '../lib/terminal';
+import Msfetch from './Msfetch';
 import styles from './Terminal.module.css';
 
 const PROMPT = '$';
 const USER = splitName(PROFILE.name.toLowerCase()).first;
 
+function renderOutput(output: TerminalOutput) {
+  if (output.kind === 'msfetch') return <Msfetch />;
+  return <p className={styles.output}>{output.text}</p>;
+}
+
 export default function Terminal() {
-  const [entries, setEntries] = useState<TerminalEntry[]>([]);
+  const [entries, setEntries] = useState<TerminalEntry[]>(STARTUP_ENTRIES);
   const [input, setInput] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const screen = screenRef.current;
-    if (screen) screen.scrollTop = screen.scrollHeight;
+    if (!screen || entries === STARTUP_ENTRIES) return;
+    screen.scrollTop = screen.scrollHeight;
   }, [entries]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    setEntries((current) => [...current, { command: input, output: runCommand(input) }]);
+    const result = runCommand(input);
+    setEntries((current) => (result.kind === 'replace' ? result.entries : [...current, result.entry]));
     setInput('');
+  }
+
+  function completeOnTab(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== 'Tab' || event.shiftKey) return;
+    event.preventDefault();
+    const completed = completeCommand(input);
+    if (completed !== null) setInput(completed);
+  }
+
+  function leaveOnEscape(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') event.currentTarget.blur();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    completeOnTab(event);
+    leaveOnEscape(event);
   }
 
   return (
     <div className={styles.window} onClick={() => inputRef.current?.focus()}>
       <div className={styles.bar}>{USER}@portfolio: ~</div>
       <div ref={screenRef} className={styles.screen}>
-        <p className={styles.output}>{TERMINAL_GREETING}</p>
         {entries.map((entry, index) => (
           <div key={index}>
-            <p className={styles.line}>
-              <span className={styles.prompt}>{PROMPT}</span> {entry.command}
-            </p>
-            {entry.output && <p className={styles.output}>{entry.output}</p>}
+            {entry.command !== null && (
+              <p className={styles.line}>
+                <span className={styles.prompt}>{PROMPT}</span> {entry.command}
+              </p>
+            )}
+            {entry.output && renderOutput(entry.output)}
           </div>
         ))}
         <form className={styles.line} onSubmit={submit}>
@@ -46,6 +71,7 @@ export default function Terminal() {
             className={styles.input}
             value={input}
             onChange={(event) => setInput(event.target.value)}
+            onKeyDown={handleKeyDown}
             aria-label="Terminal command"
             autoComplete="off"
             autoCapitalize="off"
