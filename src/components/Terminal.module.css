@@ -34,6 +34,7 @@
 .output {
   margin: 0;
   color: var(--text);
+  white-space: pre-wrap;
 }
 
 .prompt {

@@ -1,26 +1,34 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PROFILE } from '../data/profile';
 import { splitName } from '../lib/name';
-import { runCommand, TERMINAL_GREETING, type TerminalEntry } from '../lib/terminal';
+import { runCommand, STARTUP_ENTRIES, type TerminalEntry, type TerminalOutput } from '../lib/terminal';
+import Msfetch from './Msfetch';
 import styles from './Terminal.module.css';
 
 const PROMPT = '$';
 const USER = splitName(PROFILE.name.toLowerCase()).first;
 
+function renderOutput(output: TerminalOutput) {
+  if (output.kind === 'msfetch') return <Msfetch />;
+  return <p className={styles.output}>{output.text}</p>;
+}
+
 export default function Terminal() {
-  const [entries, setEntries] = useState<TerminalEntry[]>([]);
+  const [entries, setEntries] = useState<TerminalEntry[]>(STARTUP_ENTRIES);
   const [input, setInput] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const screen = screenRef.current;
-    if (screen) screen.scrollTop = screen.scrollHeight;
+    if (!screen || entries === STARTUP_ENTRIES) return;
+    screen.scrollTop = screen.scrollHeight;
   }, [entries]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    setEntries((current) => [...current, { command: input, output: runCommand(input) }]);
+    const result = runCommand(input);
+    setEntries((current) => (result.kind === 'replace' ? result.entries : [...current, result.entry]));
     setInput('');
   }
 
@@ -28,13 +36,14 @@ export default function Terminal() {
     <div className={styles.window} onClick={() => inputRef.current?.focus()}>
       <div className={styles.bar}>{USER}@portfolio: ~</div>
       <div ref={screenRef} className={styles.screen}>
-        <p className={styles.output}>{TERMINAL_GREETING}</p>
         {entries.map((entry, index) => (
           <div key={index}>
-            <p className={styles.line}>
-              <span className={styles.prompt}>{PROMPT}</span> {entry.command}
-            </p>
-            {entry.output && <p className={styles.output}>{entry.output}</p>}
+            {entry.command !== null && (
+              <p className={styles.line}>
+                <span className={styles.prompt}>{PROMPT}</span> {entry.command}
+              </p>
+            )}
+            {entry.output && renderOutput(entry.output)}
           </div>
         ))}
         <form className={styles.line} onSubmit={submit}>
