@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { PROFILE } from '../data/profile';
 import { splitName } from '../lib/name';
-import { runCommand, STARTUP_ENTRIES, type TerminalEntry, type TerminalOutput } from '../lib/terminal';
+import { completeCommand, runCommand, STARTUP_ENTRIES, type TerminalEntry, type TerminalOutput } from '../lib/terminal';
 import Msfetch from './Msfetch';
 import styles from './Terminal.module.css';
 
@@ -32,6 +32,22 @@ export default function Terminal() {
     setInput('');
   }
 
+  function completeOnTab(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== 'Tab' || event.shiftKey) return;
+    event.preventDefault();
+    const completed = completeCommand(input);
+    if (completed !== null) setInput(completed);
+  }
+
+  function leaveOnEscape(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') event.currentTarget.blur();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    completeOnTab(event);
+    leaveOnEscape(event);
+  }
+
   return (
     <div className={styles.window} onClick={() => inputRef.current?.focus()}>
       <div className={styles.bar}>{USER}@portfolio: ~</div>
@@ -55,6 +71,7 @@ export default function Terminal() {
             className={styles.input}
             value={input}
             onChange={(event) => setInput(event.target.value)}
+            onKeyDown={handleKeyDown}
             aria-label="Terminal command"
             autoComplete="off"
             autoCapitalize="off"
