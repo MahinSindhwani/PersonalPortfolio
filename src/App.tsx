@@ -1,3 +1,5 @@
+import AsciiField from './components/AsciiField';
+import FieldVeil from './components/FieldVeil';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Nav from './components/Nav';
@@ -17,15 +19,18 @@ export default function App() {
 
   return (
     <>
+      <AsciiField />
       <Nav />
       <main>
         <Hero />
-        <Work />
-        <Projects />
-        <SectionPair>
-          <Stack />
-          <Recognition />
-        </SectionPair>
+        <FieldVeil>
+          <Work />
+          <Projects />
+          <SectionPair>
+            <Stack />
+            <Recognition />
+          </SectionPair>
+        </FieldVeil>
       </main>
       <Footer showShortcuts={hasKeyboard} />
     </>
