@@ -15,12 +15,12 @@ export interface FetchFact {
 const LIST_SEPARATOR = ' · ';
 
 export const LOGO_ROWS: LogoRow[] = [
-  { leftBracket: '     ___', letters: '               ', rightBracket: '___' },
-  { leftBracket: '    / _/', letters: '___ ___  _____', rightBracket: '/  /' },
-  { leftBracket: '   / /', letters: '/ __ `__ \/ ___/', rightBracket: '/ /' },
-  { leftBracket: '  / /', letters: '/ / / / / (__  )', rightBracket: '/ /' },
-  { leftBracket: ' / /', letters: '/_/ /_/ /_/____/', rightBracket: '/ /' },
-  { leftBracket: '/__/', letters: '              ', rightBracket: '/__/' },
+  { leftBracket: '     ___', letters: '                 ', rightBracket: '___' },
+  { leftBracket: '    / _/', letters: ' ___ ___  _____ ', rightBracket: '/  /' },
+  { leftBracket: '   / /', letters: ' / __ `__ \\/ ___/ ', rightBracket: '/ /' },
+  { leftBracket: '  / /', letters: ' / / / / / (__  ) ', rightBracket: '/ /' },
+  { leftBracket: ' / /', letters: ' /_/ /_/ /_/____/', rightBracket: '_/ /' },
+  { leftBracket: '/__/', letters: '                ', rightBracket: '/__/' },
 ];
 
 export const FETCH_FACTS: FetchFact[] = [
