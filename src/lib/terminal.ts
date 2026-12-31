@@ -1,6 +1,14 @@
 import { FAQ, FAQ_TITLE } from '../data/faq';
 import { PROFILE } from '../data/profile';
-import { GREETING, RECRUITER_NO, RECRUITER_QUESTION, RECRUITER_YES, SUDO_REPLY } from '../data/terminal';
+import {
+  GREETING,
+  NAME_QUESTION,
+  nameReply,
+  RECRUITER_NO,
+  RECRUITER_QUESTION,
+  RECRUITER_YES,
+  SUDO_REPLY,
+} from '../data/terminal';
 import { CONTACT_COMMANDS, type ContactCommand } from './contactCommands';
 import {
   displayName,
@@ -11,7 +19,7 @@ import {
   type Folder,
   type Path,
 } from './fileSystem';
-import { describeVisitor } from './visitor';
+import { describeVisitor, readName, type Visitor } from './visitor';
 
 export type TerminalOutput =
   | { kind: 'text'; text: string }
@@ -33,12 +41,14 @@ export type TerminalEffect =
 
 type Question =
   | { kind: 'scroll'; sectionId: string; title: string }
-  | { kind: 'recruiter' };
+  | { kind: 'recruiter' }
+  | { kind: 'name' };
 
 export interface TerminalState {
   entries: TerminalEntry[];
   path: Path;
   question: Question | null;
+  visitor: Visitor;
   history: string[];
 }
 
@@ -52,7 +62,7 @@ interface Reply {
   effect?: TerminalEffect;
   /** Replaces the whole screen, command line included. */
   screen?: TerminalEntry[];
-  changes?: Partial<Pick<TerminalState, 'path' | 'question'>>;
+  changes?: Partial<Pick<TerminalState, 'path' | 'question' | 'visitor'>>;
 }
 
 type CommandHandler = (args: string[], state: TerminalState) => Reply;
@@ -82,6 +92,7 @@ export const INITIAL_STATE: TerminalState = {
   entries: [FETCH_ENTRY, { typed: null, output: { kind: 'text', text: GREETING } }],
   path: [],
   question: null,
+  visitor: { isRecruiter: null, name: null },
   history: [],
 };
 
@@ -157,13 +168,22 @@ function contactHandler(command: ContactCommand): CommandHandler {
   });
 }
 
+function visitorQuestion({ isRecruiter, name }: Visitor): Question | null {
+  if (isRecruiter === null) return { kind: 'recruiter' };
+  return name === null ? { kind: 'name' } : null;
+}
+
+function whoami(_args: string[], { visitor }: TerminalState): Reply {
+  return { ...say(describeVisitor(visitor, new Date())), changes: { question: visitorQuestion(visitor) } };
+}
+
 const HANDLERS = new Map<string, CommandHandler>([
   ['ls', ls],
   ['cd', cd],
   ['cat', cat],
   ['pwd', (_args, state) => say([HOME_DIRECTORY, ...state.path].join('/'))],
   ['echo', echo],
-  ['whoami', () => ({ ...say(describeVisitor(new Date())), changes: { question: { kind: 'recruiter' } } })],
+  ['whoami', whoami],
   ['sudo', () => say(SUDO_REPLY)],
   ['faq', faq],
   ['help', () => say(HELP)],
@@ -180,6 +200,7 @@ const FILE_COMMANDS = ['ls', 'cat', ...FOLDER_COMMANDS];
 export function promptFor({ question, path }: TerminalState): string {
   if (question?.kind === 'scroll') return `scroll to ${question.title}? [Y/n]`;
   if (question?.kind === 'recruiter') return `${RECRUITER_QUESTION} [y/n]`;
+  if (question?.kind === 'name') return NAME_QUESTION;
   return `${displayPath(path)} $`;
 }
 
@@ -196,8 +217,22 @@ function runCommand(input: string, state: TerminalState): Reply {
   return handler ? handler(args, state) : say(`command not found: ${name}`);
 }
 
+function answerName(input: string, visitor: Visitor): Reply | null {
+  const [firstWord] = splitWords(input);
+  if (firstWord !== undefined && HANDLERS.has(firstWord)) return null;
+  const name = readName(input);
+  return { ...(name && say(nameReply(name))), changes: { visitor: { ...visitor, name } } };
+}
+
+function answerRecruiter(isRecruiter: boolean, visitor: Visitor): Reply {
+  const changes = { visitor: { ...visitor, isRecruiter }, question: visitorQuestion({ ...visitor, isRecruiter }) };
+  if (!isRecruiter) return { ...say(RECRUITER_NO), changes };
+  return { ...say(RECRUITER_YES), effect: { kind: 'download', url: PROFILE.resumePath }, changes };
+}
+
 /** Null when the input is not an answer, so it runs as a command instead. */
-function answerQuestion(question: Question, input: string): Reply | null {
+function answerQuestion(question: Question, input: string, visitor: Visitor): Reply | null {
+  if (question.kind === 'name') return answerName(input, visitor);
   const answer = input.trim().toLowerCase();
   const yes = answer === 'y' || answer === 'yes';
   const no = answer === 'n' || answer === 'no';
@@ -206,8 +241,7 @@ function answerQuestion(question: Question, input: string): Reply | null {
     if (yes || skipped) return { effect: { kind: 'scroll', sectionId: question.sectionId } };
     return no ? {} : null;
   }
-  if (yes) return { ...say(RECRUITER_YES), effect: { kind: 'download', url: PROFILE.resumePath } };
-  if (no) return say(RECRUITER_NO);
+  if (yes || no) return answerRecruiter(yes, visitor);
   return skipped ? {} : null;
 }
 
@@ -217,7 +251,7 @@ function remember(history: string[], input: string): string[] {
 }
 
 export function submitInput(state: TerminalState, input: string): TerminalStep {
-  const answer = state.question && answerQuestion(state.question, input);
+  const answer = state.question && answerQuestion(state.question, input, state.visitor);
   const reply = answer ?? runCommand(input, state);
   const entry: TerminalEntry = { typed: { prompt: promptFor(state), input }, output: reply.output ?? null };
   return {
