@@ -22,6 +22,11 @@ export interface NotebookProject extends Project {
 
 export const SHIPPED: Project[] = [
   {
+    name: 'Court IQ',
+    description: 'Badminton app for friends that makes fair teams, records matches and ranks players.',
+    stack: ['flutter', 'dart', 'firebase'],
+  },
+  {
     name: 'IntuitiveCS',
     description: 'Interactive logic visualizer, co-developed and used in COMP 1002 at Memorial.',
     stack: ['react', 'javascript', 'reactflow'],
