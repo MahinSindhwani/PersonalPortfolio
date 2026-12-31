@@ -1,6 +1,6 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: var(--space-7);
   padding: var(--section-y) var(--gutter);
   border-bottom: 1px solid var(--border);
@@ -9,6 +9,7 @@
 .text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--space-5);
 }
 
@@ -23,6 +24,7 @@
 
 .role {
   margin: calc(-1 * var(--space-2)) 0 0;
+  font-size: var(--fs-lead);
   color: var(--text-muted);
 }
 
@@ -32,7 +34,7 @@
 
 .intro {
   margin: 0;
-  font-size: var(--fs-lead);
+  font-size: var(--fs-intro);
   max-width: var(--measure-narrow);
 }
 
@@ -50,5 +52,9 @@
 @media (max-width: 960px) {
   .hero {
     grid-template-columns: 1fr;
+  }
+
+  .role {
+    font-size: inherit;
   }
 }
