@@ -1,3 +1,10 @@
 export function openInNewTab(url: string) {
   window.open(url, '_blank', 'noopener');
 }
+
+export function downloadFile(url: string) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '';
+  link.click();
+}

@@ -7,6 +7,7 @@
   background: var(--bg);
   scroll-padding-top: var(--nav-height);
   scrollbar-color: var(--underline) var(--bg);
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
 }
 
