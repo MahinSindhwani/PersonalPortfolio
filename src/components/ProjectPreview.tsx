@@ -1,9 +1,11 @@
 import { IconArrowUpRight } from '@tabler/icons-react';
 import type { Project } from '../data/projects';
-import { toSlug } from '../lib/slug';
+import { isNotebookProject, projectPath } from '../lib/projectPath';
+import ProjectNotes from './ProjectNotes';
 import styles from './ProjectPreview.module.css';
 
 function PreviewScreen({ project }: { project: Project }) {
+  if (isNotebookProject(project)) return <ProjectNotes project={project} />;
   if (project.screenshot) {
     return <img className={styles.image} src={project.screenshot} alt={`${project.name} screenshot`} />;
   }
@@ -20,7 +22,7 @@ export default function ProjectPreview({ project }: { project: Project }) {
   return (
     <figure className={styles.window}>
       <figcaption className={styles.bar}>
-        <span>~/projects/{toSlug(project.name)}</span>
+        <span>{projectPath(project)}</span>
         {project.liveUrl && (
           <span className={styles.host}>
             {new URL(project.liveUrl).host}
