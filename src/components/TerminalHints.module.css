@@ -1,0 +1,29 @@
+.hints,
+.commands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+.hints {
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.hint {
+  min-height: var(--icon-button);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.hint:hover {
+  text-decoration-color: var(--text-strong);
+}

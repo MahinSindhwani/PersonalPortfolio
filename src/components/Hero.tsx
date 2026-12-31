@@ -1,29 +1,27 @@
 import { useState } from 'react';
 import { PROFILE } from '../data/profile';
 import { detectPlatform } from '../lib/platform';
-import CommandBox from './CommandBox';
+import text from '../styles/text.module.css';
 import Terminal from './Terminal';
 import styles from './Hero.module.css';
 
 const ROLE_SEPARATOR = ' · ';
 
 export default function Hero() {
-  const [platform] = useState(detectPlatform);
-  const isDesktop = platform !== 'mobile';
+  const [isDesktop] = useState(() => detectPlatform() !== 'mobile');
 
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.text}>
-        <h1 id="hero-title" className={styles.title}>
+        <h1 id="hero-title" className={`${styles.title} ${text.onField}`}>
           {PROFILE.name}
         </h1>
-        <p className={styles.role}>
+        <p className={`${styles.role} ${text.onField}`}>
           {PROFILE.role}
           {ROLE_SEPARATOR}
           <span className={styles.region}>{PROFILE.region}</span>
         </p>
-        <p className={styles.intro}>{PROFILE.intro}</p>
-        {isDesktop && <CommandBox platform={platform} />}
+        <p className={`${styles.intro} ${text.onField}`}>{PROFILE.intro}</p>
       </div>
       {isDesktop && (
         <div className={styles.terminal}>
