@@ -1,8 +1,9 @@
 import { EXPERIENCE, type Job } from '../data/experience';
 import { FAQ, FAQ_TITLE } from '../data/faq';
 import { PROFILE } from '../data/profile';
-import { PROJECTS, type Project } from '../data/projects';
+import { NOTEBOOK, SHIPPED, type NotebookProject, type Project } from '../data/projects';
 import { splitName } from './name';
+import { NOTES_FILE } from './projectPath';
 import { toSlug } from './slug';
 
 export interface TextFile {
@@ -59,6 +60,19 @@ function projectFile(project: Project): TextFile {
   return { kind: 'file', name: `${toSlug(project.name)}.md`, text };
 }
 
+function notebookFolder({ name, award, description, stack, notes }: NotebookProject): Folder {
+  const text = joinLines([
+    `# ${name}`,
+    award,
+    `status: ${notes.status}`,
+    `stack: ${stack.join(STACK_SEPARATOR)}`,
+    description,
+    notes.text,
+    ...notes.progress.map((step) => `- ${step.label}: ${step.text}`),
+  ]);
+  return { kind: 'folder', name: toSlug(name), children: [{ kind: 'file', name: NOTES_FILE, text }] };
+}
+
 function faqFile(): TextFile {
   const answers = FAQ.map(({ question, answer }, index) => `${index + 1}. ${question}\n   ${answer}`);
   return { kind: 'file', name: 'faq.md', text: [`# ${FAQ_TITLE}`, ...answers].join('\n') };
@@ -73,7 +87,13 @@ const HOME: Folder = {
       kind: 'folder',
       name: 'projects',
       section: { id: 'projects', title: 'Projects' },
-      children: PROJECTS.map(projectFile),
+      children: SHIPPED.map(projectFile),
+    },
+    {
+      kind: 'folder',
+      name: 'notebook',
+      section: { id: 'notebook', title: 'Notebook' },
+      children: NOTEBOOK.map(notebookFolder),
     },
     faqFile(),
     { kind: 'binary', name: 'resume.pdf', hint: 'type resume to download it' },
