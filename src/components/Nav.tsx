@@ -1,6 +1,6 @@
 import { IconDownload } from '@tabler/icons-react';
+import { track } from '../analytics/posthog';
 import { PROFILE } from '../data/profile';
-import { track } from '../lib/analytics';
 import { initials } from '../lib/name';
 import SocialLinks from './SocialLinks';
 import styles from './Nav.module.css';
@@ -8,7 +8,7 @@ import styles from './Nav.module.css';
 const MONOGRAM = initials(PROFILE.name);
 
 function trackDownload() {
-  track({ name: 'resume_downloaded', properties: { source: 'nav' } });
+  track('resume_downloaded', { source: 'nav' });
 }
 
 export default function Nav() {

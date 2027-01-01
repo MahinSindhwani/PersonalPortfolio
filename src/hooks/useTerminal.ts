@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { track } from '../lib/analytics';
+import { track } from '../analytics/posthog';
 import { appendText, clearScreen, completeInput, INITIAL_STATE, submitInput } from '../lib/terminal';
 import { runEffect } from '../lib/terminalEffects';
 
@@ -18,7 +18,7 @@ export function useTerminal() {
     const { state: next, effect, event } = submitInput(state, command);
     setState(next);
     changeInput('');
-    if (event) track(event);
+    if (event) track(...event);
     const message = effect && (await runEffect(effect));
     if (message) setState((current) => appendText(current, message));
   }

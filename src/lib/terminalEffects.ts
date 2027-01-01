@@ -1,4 +1,4 @@
-import { track } from './analytics';
+import { track } from '../analytics/posthog';
 import { copyText } from './clipboard';
 import { downloadFile, openInNewTab } from './navigation';
 import { goToElement } from './scroll';
@@ -10,7 +10,7 @@ export async function runEffect(effect: TerminalEffect): Promise<string | null> 
   if (effect.kind === 'open') openInNewTab(effect.url);
   if (effect.kind === 'download') {
     downloadFile(effect.url);
-    track({ name: 'resume_downloaded', properties: { source: 'terminal' } });
+    track('resume_downloaded', { source: 'terminal' });
   }
   if (effect.kind === 'scroll') {
     const section = document.getElementById(effect.sectionId);

@@ -1,3 +1,4 @@
+import type { AnalyticsEvent } from '../analytics/events';
 import { FAQ, FAQ_TITLE } from '../data/faq';
 import { PROFILE } from '../data/profile';
 import {
@@ -9,7 +10,6 @@ import {
   RECRUITER_YES,
   SUDO_REPLY,
 } from '../data/terminal';
-import type { AnalyticsEvent } from './analyticsEvents';
 import { CONTACT_COMMANDS, type ContactCommand } from './contactCommands';
 import {
   displayName,
@@ -218,7 +218,7 @@ function runCommand(input: string, state: TerminalState): Reply {
   if (name === undefined) return {};
   const handler = HANDLERS.get(name);
   if (!handler) return say(`command not found: ${name}`);
-  return { ...handler(args, state), event: { name: 'terminal_command', properties: { command: name } } };
+  return { ...handler(args, state), event: ['terminal_command', { command: name }] };
 }
 
 function answerName(input: string, visitor: Visitor): Reply | null {
@@ -227,12 +227,12 @@ function answerName(input: string, visitor: Visitor): Reply | null {
   const name = readName(input);
   const changes = { visitor: { ...visitor, name } };
   if (name === '') return { changes };
-  return { ...say(nameReply(name)), changes, event: { name: 'name_given', properties: { visitor_name: name } } };
+  return { ...say(nameReply(name)), changes, event: ['name_given', { visitor_name: name }] };
 }
 
 function answerRecruiter(isRecruiter: boolean, visitor: Visitor): Reply {
   const changes = { visitor: { ...visitor, isRecruiter }, question: visitorQuestion({ ...visitor, isRecruiter }) };
-  const event: AnalyticsEvent = { name: 'recruiter_answered', properties: { is_recruiter: isRecruiter } };
+  const event: AnalyticsEvent = ['recruiter_answered', { is_recruiter: isRecruiter }];
   if (!isRecruiter) return { ...say(RECRUITER_NO), changes, event };
   return { ...say(RECRUITER_YES), effect: { kind: 'download', url: PROFILE.resumePath }, changes, event };
 }
