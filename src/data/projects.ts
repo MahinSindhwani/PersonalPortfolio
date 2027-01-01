@@ -25,6 +25,7 @@ export const SHIPPED: Project[] = [
     name: 'Court IQ',
     description: 'Badminton app for friends that makes fair teams, records matches and ranks players.',
     stack: ['flutter', 'dart', 'firebase'],
+    githubUrl: 'https://github.com/MahinSindhwani/court-iq',
   },
   {
     name: 'IntuitiveCS',
