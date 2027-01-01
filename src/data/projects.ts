@@ -45,6 +45,34 @@ export const SHIPPED: Project[] = [
 /** Building, planned or concluded. A project moves to SHIPPED once it is live. */
 export const NOTEBOOK: NotebookProject[] = [
   {
+    name: 'Yoyu',
+    description: 'A personal agent that turns deadlines, calendar and to-dos into what to do next.',
+    stack: ['react', 'fastify', 'typescript'],
+    notes: {
+      status: 'building',
+      text: 'Yoyu means breathing room. It brings assignments, calendar and to-dos into one dashboard, on top of the apps you already use.',
+      progress: [
+        { label: 'first', text: 'Sync Notion, Google Calendar and Brightspace' },
+        { label: 'next', text: 'Suggest priorities from due dates and grades' },
+        { label: 'later', text: 'An all-clear view when nothing needs attention' },
+      ],
+    },
+  },
+  {
+    name: 'Atelier',
+    description: 'A Claude Code plugin where one lead model directs cheaper apprentices, and I still learn the code.',
+    stack: ['claude code plugin'],
+    notes: {
+      status: 'planned',
+      text: 'AI can write code faster than I can understand it. Atelier keeps me in control and teaches me what gets built.',
+      progress: [
+        { label: 'first', text: 'A lead model that hands work to apprentices' },
+        { label: 'next', text: 'A concept map of the CS ideas I run into' },
+        { label: 'later', text: 'A live dashboard of decisions and results' },
+      ],
+    },
+  },
+  {
     name: "B'y Your Side",
     award: '1st at IBM watsonx Hackathon 2026',
     description:

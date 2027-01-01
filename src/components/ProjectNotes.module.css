@@ -42,3 +42,9 @@
   display: flex;
   gap: var(--space-3);
 }
+
+/* Keeps the step text lined up under labels of different lengths. */
+.step dt {
+  flex: none;
+  width: 5ch;
+}
