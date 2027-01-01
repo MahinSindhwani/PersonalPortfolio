@@ -3,7 +3,9 @@ import type { AnalyticsEvent } from './analyticsEvents';
 
 // Made to be public: it can only send events, not read them.
 const PROJECT_KEY = 'phc_BbDJa4QmdM49nRvR6es9QApBg4wMEVZawmdMQaJ6fRzH';
-const API_HOST = 'https://us.i.posthog.com';
+// PostHog's managed proxy, set up as a CNAME record on the domain.
+const API_HOST = 'https://e.msindhwani.dev';
+const APP_HOST = 'https://us.posthog.com';
 const LIVE_HOSTNAME = 'msindhwani.dev';
 
 let client: Promise<PostHog | null> | null = null;
@@ -13,6 +15,7 @@ async function loadClient(): Promise<PostHog | null> {
     const { default: posthog } = await import('posthog-js/dist/module.slim.no-external');
     posthog.init(PROJECT_KEY, {
       api_host: API_HOST,
+      ui_host: APP_HOST,
       defaults: '2026-08-30',
       persistence: 'memory',
       person_profiles: 'never',
