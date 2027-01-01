@@ -15,12 +15,6 @@
   font-size: var(--fs-sm);
 }
 
-.privacy {
-  margin: 0;
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-
 .giant {
   margin-bottom: -0.08em;
   font-size: clamp(64px, 15vw, 168px);

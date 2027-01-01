@@ -12,7 +12,6 @@ export default function Footer() {
         <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         <SocialLinks placement="footer" />
       </div>
-      <p className={styles.privacy}>PostHog counts visits and clicks here. No cookies, no recordings.</p>
       <div className={styles.giant} aria-hidden="true">
         {LAST_NAME}
       </div>
