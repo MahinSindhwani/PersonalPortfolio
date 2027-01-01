@@ -1,10 +1,15 @@
 import { IconDownload } from '@tabler/icons-react';
+import { track } from '../analytics/posthog';
 import { PROFILE } from '../data/profile';
 import { initials } from '../lib/name';
 import SocialLinks from './SocialLinks';
 import styles from './Nav.module.css';
 
 const MONOGRAM = initials(PROFILE.name);
+
+function trackDownload() {
+  track('resume_downloaded', { source: 'nav' });
+}
 
 export default function Nav() {
   return (
@@ -16,7 +21,7 @@ export default function Nav() {
       </a>
       <div className={styles.actions}>
         <SocialLinks placement="nav" />
-        <a className={styles.resume} href={PROFILE.resumePath} download>
+        <a className={styles.resume} href={PROFILE.resumePath} download onClick={trackDownload}>
           <IconDownload size={16} stroke={2} aria-hidden="true" />
           Resume
         </a>

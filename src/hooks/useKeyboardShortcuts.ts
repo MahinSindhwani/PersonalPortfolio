@@ -1,13 +1,19 @@
 import { useEffect } from 'react';
+import { track } from '../analytics/posthog';
 import { PROFILE } from '../data/profile';
 import { SHORTCUTS, type ShortcutAction } from '../data/shortcuts';
 import { isPlainKeyPress } from '../lib/keyboard';
 import { openInNewTab } from '../lib/navigation';
 import { scrollToTop } from '../lib/scroll';
 
+function openResume() {
+  openInNewTab(PROFILE.resumePath);
+  track('resume_downloaded', { source: 'shortcut' });
+}
+
 const SHORTCUT_HANDLERS: Record<ShortcutAction, () => void> = {
   top: scrollToTop,
-  resume: () => openInNewTab(PROFILE.resumePath),
+  resume: openResume,
 };
 
 function findShortcut(event: KeyboardEvent) {

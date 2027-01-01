@@ -4,7 +4,7 @@ export const RECRUITER_QUESTION = 'recruiter?';
 export const RECRUITER_YES = 'Good timing. The resume is downloading.';
 export const RECRUITER_NO = 'No problem. Have a look around.';
 
-export const NAME_QUESTION = 'your name? (Enter to skip)';
+export const NAME_QUESTION = "your name? (I'll see it. Enter to skip)";
 export const nameReply = (name: string) => `Nice to meet you, ${name}.`;
 
 export const SUDO_REPLY = 'nice try';

@@ -2,7 +2,7 @@ import { PROFILE } from '../data/profile';
 import { DARK_MODE_REMARK, LATE_NIGHT_REMARK, LIGHT_MODE_REMARK } from '../data/terminal';
 import { detectPlatform, type Platform } from './platform';
 
-/** What the visitor has told us. Kept until the page closes, never stored or sent. */
+/** What the visitor has told us. Kept until the page closes, and sent to analytics as it is answered. */
 export interface Visitor {
   /** Null until they answer. */
   isRecruiter: boolean | null;
