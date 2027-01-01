@@ -1,7 +1,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -9,7 +9,7 @@
 
 .item {
   display: flex;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .marker {

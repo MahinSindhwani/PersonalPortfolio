@@ -1,5 +1,4 @@
-const SECTION_SELECTOR = '[data-section]';
-const SECTION_TOP_TOLERANCE = 8;
+const TOP_ID = 'top';
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -9,16 +8,17 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 
-export function scrollToElement(element: HTMLElement) {
+function scrollToElement(element: HTMLElement) {
   element.scrollIntoView({ behavior: scrollBehavior() });
 }
 
-function isBelowViewportTop(element: HTMLElement): boolean {
-  return element.getBoundingClientRect().top > SECTION_TOP_TOLERANCE;
+function moveFocusTo(element: HTMLElement) {
+  if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '-1');
+  element.focus({ preventScroll: true });
 }
 
-export function scrollToNextSection() {
-  const sections = Array.from(document.querySelectorAll<HTMLElement>(SECTION_SELECTOR));
-  const next = sections.find(isBelowViewportTop);
-  if (next) scrollToElement(next);
+export function goToElement(element: HTMLElement) {
+  if (element.id === TOP_ID) scrollToTop();
+  else scrollToElement(element);
+  moveFocusTo(element);
 }

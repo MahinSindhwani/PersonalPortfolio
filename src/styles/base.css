@@ -4,7 +4,10 @@
   font-size: var(--fs-base);
   line-height: 1.65;
   color: var(--text);
-  background: var(--bg-page);
+  background: var(--bg);
+  scroll-padding-top: var(--nav-height);
+  scrollbar-color: var(--underline) var(--bg);
+  scrollbar-gutter: stable;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -16,6 +19,11 @@
 
 body {
   margin: 0;
+}
+
+::selection {
+  background: var(--border);
+  color: var(--text-strong);
 }
 
 a {
@@ -42,14 +50,6 @@ button {
 /* Sections receive focus when jumped to, only so screen readers follow along. */
 [tabindex='-1']:focus {
   outline: none;
-}
-
-.frame {
-  max-width: var(--frame-width);
-  min-height: 100vh;
-  margin: 0 auto;
-  background: var(--bg);
-  border-inline: 1px solid var(--border);
 }
 
 .visually-hidden {

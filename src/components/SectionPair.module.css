@@ -1,0 +1,11 @@
+@media (min-width: 1440px) {
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pair > section {
+    border-bottom: 0;
+  }
+}

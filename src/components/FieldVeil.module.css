@@ -1,0 +1,3 @@
+.veil {
+  background: linear-gradient(to bottom, transparent, var(--field-veil) calc(2 * var(--space-8)));
+}

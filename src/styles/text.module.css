@@ -3,10 +3,6 @@
   font-weight: 700;
 }
 
-.lead {
-  margin-right: 1ch;
-}
-
 .muted {
   color: var(--text-muted);
 }
@@ -17,4 +13,11 @@
 
 .bright {
   color: var(--text-strong);
+}
+
+/* Dims the ASCII field behind text that sits right on it, fading out at the edges. */
+.onField {
+  width: fit-content;
+  background: var(--text-veil);
+  box-shadow: 0 0 var(--space-2) var(--space-2) var(--text-veil);
 }

@@ -1,0 +1,68 @@
+.fetch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  align-items: flex-start;
+}
+
+.logo {
+  flex: none;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-strong);
+}
+
+.logoRow {
+  display: block;
+}
+
+.bracket {
+  color: var(--text-muted);
+}
+
+.info {
+  flex: 1 1 40ch;
+  min-width: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 1ch;
+  margin: 0;
+}
+
+.fact {
+  display: contents;
+}
+
+.label {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.value {
+  margin: 0;
+  color: var(--text);
+}
+
+.palette {
+  width: 27ch;
+  height: 1.5em;
+  margin-top: var(--space-3);
+  background: linear-gradient(
+    to right,
+    var(--bg-page) 0 calc(100% / 9),
+    var(--bg) 0 calc(200% / 9),
+    var(--bg-raised) 0 calc(300% / 9),
+    var(--text-ghost) 0 calc(400% / 9),
+    var(--border) 0 calc(500% / 9),
+    var(--underline) 0 calc(600% / 9),
+    var(--text-muted) 0 calc(700% / 9),
+    var(--text) 0 calc(800% / 9),
+    var(--text-strong) 0
+  );
+  outline: 1px solid var(--border);
+}

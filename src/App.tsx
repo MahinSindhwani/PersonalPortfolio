@@ -1,12 +1,13 @@
-import Doing from './components/Doing';
-import Faq from './components/Faq';
+import './styles/global.css';
+import AsciiField from './components/AsciiField';
+import FieldVeil from './components/FieldVeil';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Nav from './components/Nav';
 import Projects from './components/Projects';
 import Recognition from './components/Recognition';
+import SectionPair from './components/SectionPair';
 import Stack from './components/Stack';
-import Whoami from './components/Whoami';
 import Work from './components/Work';
 import { useHasKeyboard } from './hooks/useHasKeyboard';
 import { useInPageLinks } from './hooks/useInPageLinks';
@@ -18,19 +19,21 @@ export default function App() {
   useInPageLinks();
 
   return (
-    <div className="frame">
+    <>
+      <AsciiField />
       <Nav />
       <main>
         <Hero />
-        <Whoami showShortcuts={hasKeyboard} />
-        <Doing />
-        <Stack />
-        <Work />
-        <Projects />
-        <Recognition />
-        <Faq />
+        <FieldVeil>
+          <Work />
+          <Projects />
+          <SectionPair>
+            <Stack />
+            <Recognition />
+          </SectionPair>
+        </FieldVeil>
       </main>
-      <Footer />
-    </div>
+      <Footer showShortcuts={hasKeyboard} />
+    </>
   );
 }

@@ -1,21 +1,27 @@
 import { IconDownload } from '@tabler/icons-react';
+import { track } from '../analytics/posthog';
 import { PROFILE } from '../data/profile';
-import { splitName } from '../lib/name';
+import { initials } from '../lib/name';
 import SocialLinks from './SocialLinks';
 import styles from './Nav.module.css';
 
-const WORDMARK = splitName(PROFILE.name.toLowerCase());
+const MONOGRAM = initials(PROFILE.name);
+
+function trackDownload() {
+  track('resume_downloaded', { source: 'nav' });
+}
 
 export default function Nav() {
   return (
     <nav className={styles.nav} aria-label="Main">
-      <a href="#top" className={styles.wordmark} aria-label={`${PROFILE.name}, back to top`}>
-        <span className={styles.wordmarkMuted}>{WORDMARK.first}</span>
-        {WORDMARK.last}
+      <a href="#top" className={styles.logo} aria-label={`${PROFILE.name}, back to top`}>
+        <span className={styles.bracket}>[</span>
+        {MONOGRAM}
+        <span className={styles.bracket}>]</span>
       </a>
       <div className={styles.actions}>
         <SocialLinks placement="nav" />
-        <a className={styles.resume} href={PROFILE.resumePath} download>
+        <a className={styles.resume} href={PROFILE.resumePath} download onClick={trackDownload}>
           <IconDownload size={16} stroke={2} aria-hidden="true" />
           Resume
         </a>
