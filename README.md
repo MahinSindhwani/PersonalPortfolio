@@ -1,60 +1,62 @@
-# mahinsindhwani
+# msindhwani.dev
 
-My personal site, live at **[msindhwani.dev](https://msindhwani.dev)**.
+My corner of the internet: a one-page portfolio with a working terminal in the middle of it.
 
-A single-page portfolio with a terminal look, inspired by [opencode.ai](https://opencode.ai).
+**[Visit the site](https://msindhwani.dev)** · **[Preview the new version](https://msindhwani.dev/?preview)**
 
-## Stack
+I build apps people actually want to use, even if sometimes that's just me. This one covers my work, my projects and how to reach me. It also answers a few questions nobody asked.
 
-- React 19 + TypeScript
-- Vite
-- IBM Plex Mono (self-hosted via Fontsource) and Tabler Icons
-- Deployed on GitHub Pages via GitHub Actions
+## Worth trying
 
-## Running it locally
+These are in the new version, so use the preview link until it launches.
 
-Requires Node 22.
+- **The terminal.** It opens on `msfetch`, a neofetch-style summary of me, and the rest of the site is its file system. Start with `ls`, `cat` a project or ask it `whoami`. Tab completes, the up arrow recalls and Ctrl+L clears.
+- **The background.** An ASCII field that brightens around your cursor. It holds still on touch screens and for anyone who has motion turned off.
+- **The shortcuts.** `g` goes back to the top and `r` opens my resume.
+- **The rest.** There is a command that `help` won't mention. The browser console might.
+
+The terminal and shortcuts need a keyboard, so they only show up on a laptop or desktop.
+
+## Built with
+
+React 19, TypeScript and Vite, with plain CSS modules and IBM Plex Mono. The terminal and the background are written from scratch. GitHub Actions deploys it to GitHub Pages.
+
+It started out as vanilla JavaScript.
+
+## Run it locally
+
+You need Node 22.
 
 ```bash
 npm install
-npm run dev      # local dev server
+npm run dev      # start the dev server, then open /?preview for the new version
 npm run build    # type-check and build to dist/
-npm run preview  # serve the production build
+npm run preview  # serve the build
 ```
 
-## Updating content
-
-All text on the site lives in [`src/data/`](src/data), one file per section: `profile.ts`, `experience.ts`, `projects.ts`, `stack.ts`, `recognition.ts` and so on. Each file types its own shape, so a missing field fails the build instead of breaking the page.
-
-The resume download is `public/resume.pdf`.
-
-## Project layout
+## Find your way around
 
 ```
 src/
-  components/   one component + CSS module each
+  analytics/    PostHog setup and the list of events
+  components/   one component and its CSS module each
   data/         everything the site says, one file per section
   hooks/        React hooks
-  lib/          logic with no rendering (terminal commands, ASCII background, scrolling, clipboard)
-  styles/       design tokens, base styles and shared CSS modules
+  legacy/       the previous version, until the new one launches
+  lib/          logic with no rendering, like the terminal commands
+  styles/       design tokens and shared styles
 ```
 
-## Little extras
+To change what the site says, edit `src/data/`. The page and the terminal read the same files, and a missing field fails the build instead of breaking the page. The resume is `public/resume.pdf`.
 
-- A small terminal in the hero, on a laptop or desktop. It opens on `msfetch`, a neofetch-style summary, and its files come from `src/data/`: try `ls`, `cd work` or `cat`. `help` lists the commands, Tab completes, the up arrow recalls and Ctrl+L clears.
-- An ASCII background that brightens near the cursor. It stays still on touch screens and for people who turn off motion.
-- On a laptop or desktop: `g` back to top, `r` open resume.
+## Privacy
 
-## Analytics
-
-PostHog counts visits, clicks on buttons and links, terminal commands, resume downloads and the name someone gives `whoami`, on the live site only. It loads after the page, uses no cookies and never sends anything else people type. The events are listed in `src/analytics/events.ts`.
+PostHog counts visits, clicks, terminal commands and resume downloads on the live site. If you tell the terminal your name, I see that too. There are no cookies or recordings, and nothing else you type is sent. Every custom event is listed in [`src/analytics/events.ts`](src/analytics/events.ts).
 
 ## Working on it
 
-The [Roadmap issue](https://github.com/MahinSindhwani/PersonalPortfolio/issues/34) lists what is done, what is next and what is waiting. Each change is a small branch cut from `main`, with its pull request targeting `main`.
+The [roadmap](https://github.com/MahinSindhwani/PersonalPortfolio/issues/34) has what's done and what's next. Changes are small branches from `main`, and merging one deploys it.
 
-Merging to `main` deploys, but visitors still see the old site in `src/legacy/`. The new one opens at [msindhwani.dev/?preview](https://msindhwani.dev/?preview), or `/?preview` locally. To launch it, set `NEW_SITE_IS_LIVE` to `true` in `src/lib/preview.ts`, then delete `src/legacy/`.
+## Say hi
 
-## Deploying
-
-Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes `dist/` to GitHub Pages. `public/CNAME` points it at `msindhwani.dev`.
+[mahinsindhwani@gmail.com](mailto:mahinsindhwani@gmail.com) · [LinkedIn](https://linkedin.com/in/mahinsindhwani)

@@ -11,7 +11,7 @@ const CONFIG: Partial<PostHogConfig> = {
   ui_host: 'https://us.posthog.com',
   defaults: '2026-08-30',
   autocapture: { dom_event_allowlist: ['click'], element_allowlist: ['a', 'button'] },
-  // No cookies, profiles or recordings, as the footer says.
+  // No cookies, profiles or recordings, as the README says.
   persistence: 'memory',
   person_profiles: 'never',
   disable_session_recording: true,

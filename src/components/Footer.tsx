@@ -1,4 +1,3 @@
-import { PRIVACY_NOTE } from '../data/privacy';
 import { PROFILE } from '../data/profile';
 import { splitName } from '../lib/name';
 import ShortcutHints from './ShortcutHints';
@@ -15,7 +14,6 @@ export default function Footer({ showShortcuts }: { showShortcuts: boolean }) {
         <SocialLinks placement="footer" />
       </div>
       {showShortcuts && <ShortcutHints />}
-      <p className={styles.privacy}>{PRIVACY_NOTE}</p>
       <div className={styles.giant} aria-hidden="true">
         {LAST_NAME}
       </div>
