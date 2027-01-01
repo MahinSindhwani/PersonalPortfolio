@@ -1,0 +1,12 @@
+.section {
+  padding: var(--section-y) var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  margin: 0 0 28px;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+}

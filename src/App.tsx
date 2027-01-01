@@ -1,3 +1,4 @@
+import './styles/global.css';
 import AsciiField from './components/AsciiField';
 import FieldVeil from './components/FieldVeil';
 import Footer from './components/Footer';

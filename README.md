@@ -51,7 +51,9 @@ PostHog counts visits, clicks on buttons and links, terminal commands, resume do
 
 ## Working on it
 
-The [Roadmap issue](https://github.com/MahinSindhwani/PersonalPortfolio/issues/34) lists what is done, what is next and what is waiting. The current refresh lives on `phase-8-refresh`: each change is a small branch cut from it, with its pull request targeting it. `main` is only touched for a release.
+The [Roadmap issue](https://github.com/MahinSindhwani/PersonalPortfolio/issues/34) lists what is done, what is next and what is waiting. Each change is a small branch cut from `main`, with its pull request targeting `main`.
+
+Merging to `main` deploys, but visitors still see the old site in `src/legacy/`. The new one opens at [msindhwani.dev/?preview](https://msindhwani.dev/?preview), or `/?preview` locally. To launch it, set `NEW_SITE_IS_LIVE` to `true` in `src/lib/preview.ts`, then delete `src/legacy/`.
 
 ## Deploying
 
