@@ -47,7 +47,7 @@ src/
 
 ## Analytics
 
-PostHog counts visits, terminal commands, resume downloads and the name someone gives `whoami`, on the live site only. It loads after the page, uses no cookies and never sends anything else people type. The events are listed in `src/lib/analyticsEvents.ts`.
+PostHog counts visits, clicks on buttons and links, terminal commands, resume downloads and the name someone gives `whoami`, on the live site only. It loads after the page, uses no cookies and never sends anything else people type. The events are listed in `src/lib/analyticsEvents.ts`.
 
 ## Working on it
 

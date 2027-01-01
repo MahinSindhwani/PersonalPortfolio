@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/latin-700.css';
 import './styles/global.css';
 import App from './App';
 import { startAnalytics } from './lib/analytics';
+import { trackClicks } from './lib/clickTracking';
 import { printConsoleMessage } from './lib/consoleMessage';
 
 const root = document.getElementById('root');
@@ -19,3 +20,4 @@ createRoot(root).render(
 
 printConsoleMessage();
 startAnalytics();
+trackClicks();
