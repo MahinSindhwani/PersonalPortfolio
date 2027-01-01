@@ -9,6 +9,7 @@ import {
   RECRUITER_YES,
   SUDO_REPLY,
 } from '../data/terminal';
+import type { AnalyticsEvent } from './analyticsEvents';
 import { CONTACT_COMMANDS, type ContactCommand } from './contactCommands';
 import {
   displayName,
@@ -55,11 +56,13 @@ export interface TerminalState {
 export interface TerminalStep {
   state: TerminalState;
   effect?: TerminalEffect;
+  event?: AnalyticsEvent;
 }
 
 interface Reply {
   output?: TerminalOutput;
   effect?: TerminalEffect;
+  event?: AnalyticsEvent;
   /** Replaces the whole screen, command line included. */
   screen?: TerminalEntry[];
   changes?: Partial<Pick<TerminalState, 'path' | 'question' | 'visitor'>>;
@@ -214,20 +217,24 @@ function runCommand(input: string, state: TerminalState): Reply {
   const [name, ...args] = splitWords(input);
   if (name === undefined) return {};
   const handler = HANDLERS.get(name);
-  return handler ? handler(args, state) : say(`command not found: ${name}`);
+  if (!handler) return say(`command not found: ${name}`);
+  return { ...handler(args, state), event: { name: 'terminal_command', properties: { command: name } } };
 }
 
 function answerName(input: string, visitor: Visitor): Reply | null {
   const [firstWord] = splitWords(input);
   if (firstWord !== undefined && HANDLERS.has(firstWord)) return null;
   const name = readName(input);
-  return { ...(name && say(nameReply(name))), changes: { visitor: { ...visitor, name } } };
+  const changes = { visitor: { ...visitor, name } };
+  if (name === '') return { changes };
+  return { ...say(nameReply(name)), changes, event: { name: 'name_given', properties: { visitor_name: name } } };
 }
 
 function answerRecruiter(isRecruiter: boolean, visitor: Visitor): Reply {
   const changes = { visitor: { ...visitor, isRecruiter }, question: visitorQuestion({ ...visitor, isRecruiter }) };
-  if (!isRecruiter) return { ...say(RECRUITER_NO), changes };
-  return { ...say(RECRUITER_YES), effect: { kind: 'download', url: PROFILE.resumePath }, changes };
+  const event: AnalyticsEvent = { name: 'recruiter_answered', properties: { is_recruiter: isRecruiter } };
+  if (!isRecruiter) return { ...say(RECRUITER_NO), changes, event };
+  return { ...say(RECRUITER_YES), effect: { kind: 'download', url: PROFILE.resumePath }, changes, event };
 }
 
 /** Null when the input is not an answer, so it runs as a command instead. */
@@ -263,6 +270,7 @@ export function submitInput(state: TerminalState, input: string): TerminalStep {
       history: answer ? state.history : remember(state.history, input),
     },
     effect: reply.effect,
+    event: reply.event,
   };
 }
 

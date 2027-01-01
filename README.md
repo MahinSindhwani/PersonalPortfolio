@@ -45,6 +45,10 @@ src/
 - An ASCII background that brightens near the cursor. It stays still on touch screens and for people who turn off motion.
 - On a laptop or desktop: `g` back to top, `r` open resume.
 
+## Analytics
+
+PostHog counts visits, terminal commands, resume downloads and the name someone gives `whoami`, on the live site only. It loads after the page, uses no cookies and never sends anything else people type. The events are listed in `src/lib/analyticsEvents.ts`.
+
 ## Working on it
 
 The [Roadmap issue](https://github.com/MahinSindhwani/PersonalPortfolio/issues/34) lists what is done, what is next and what is waiting. The current refresh lives on `phase-8-refresh`: each change is a small branch cut from it, with its pull request targeting it. `main` is only touched for a release.
